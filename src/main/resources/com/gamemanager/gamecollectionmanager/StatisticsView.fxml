@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.gamemanager.gamecollectionmanager.controllers.StatisticsController"
+      spacing="30" style="-fx-padding: 40;">
+
+    <Label text="Statistics Overview" styleClass="header-label"/>
+
+    <TilePane hgap="30" vgap="30" prefColumns="3">
+        
+        <!-- Card 1 -->
+        <VBox styleClass="card-scale" style="-fx-background-color: #252538; -fx-padding: 20; -fx-background-radius: 10; -fx-min-width: 200;">
+            <Label text="Total Games" style="-fx-font-size: 14px; -fx-text-fill: #a6adc8;"/>
+            <Label fx:id="totalGamesLabel" text="0" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #89b4fa;"/>
+        </VBox>
+        
+        <!-- Card 2 -->
+        <VBox styleClass="card-scale" style="-fx-background-color: #252538; -fx-padding: 20; -fx-background-radius: 10; -fx-min-width: 200;">
+            <Label text="Completed" style="-fx-font-size: 14px; -fx-text-fill: #a6adc8;"/>
+            <Label fx:id="completedGamesLabel" text="0" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #a6e3a1;"/>
+        </VBox>
+        
+        <!-- Card 3 -->
+        <VBox styleClass="card-scale" style="-fx-background-color: #252538; -fx-padding: 20; -fx-background-radius: 10; -fx-min-width: 200;">
+            <Label text="Backlog" style="-fx-font-size: 14px; -fx-text-fill: #a6adc8;"/>
+            <Label fx:id="backlogGamesLabel" text="0" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #fab387;"/>
+        </VBox>
+        
+         <!-- Card 4 -->
+        <VBox styleClass="card-scale" style="-fx-background-color: #252538; -fx-padding: 20; -fx-background-radius: 10; -fx-min-width: 200;">
+            <Label text="Playing Now" style="-fx-font-size: 14px; -fx-text-fill: #a6adc8;"/>
+            <Label fx:id="playingGamesLabel" text="0" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #f9e2af;"/>
+        </VBox>
+        
+         <!-- Card 5 -->
+        <VBox styleClass="card-scale" style="-fx-background-color: #252538; -fx-padding: 20; -fx-background-radius: 10; -fx-min-width: 200;">
+            <Label text="Wishlist" style="-fx-font-size: 14px; -fx-text-fill: #a6adc8;"/>
+            <Label fx:id="wishlistGamesLabel" text="0" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #f5c2e7;"/>
+        </VBox>
+
+        <!-- Card 6 -->
+        <VBox styleClass="card-scale" style="-fx-background-color: #252538; -fx-padding: 20; -fx-background-radius: 10; -fx-min-width: 200;">
+            <Label text="Avg Rating" style="-fx-font-size: 14px; -fx-text-fill: #a6adc8;"/>
+            <Label fx:id="averageRatingLabel" text="0.0" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #cba6f7;"/>
+        </VBox>
+
+    </TilePane>
+
+    <HBox spacing="30" VBox.vgrow="ALWAYS">
+        <VBox style="-fx-background-color: #252538; -fx-padding: 20; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
+             <Label text="Collection Status" style="-fx-font-size: 16px; -fx-text-fill: #cdd6f4; -fx-padding: 0 0 10 0;"/>
+             <PieChart fx:id="statusChart" title="" labelsVisible="true"/>
+        </VBox>
+        
+        <VBox style="-fx-background-color: #252538; -fx-padding: 20; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
+             <Label text="Genres Distribution" style="-fx-font-size: 16px; -fx-text-fill: #cdd6f4; -fx-padding: 0 0 10 0;"/>
+             <BarChart fx:id="genreChart">
+                <xAxis>
+                    <CategoryAxis label="Genre" />
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Count" />
+                </yAxis>
+            </BarChart>
+        </VBox>
+    </HBox>
+
+</VBox>
